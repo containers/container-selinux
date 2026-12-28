@@ -309,6 +309,12 @@ can_exec(container_runtime_domain, container_runtime_tmpfs_t)
 fs_tmpfs_filetrans(container_runtime_domain, container_runtime_tmpfs_t, dir_file_class_set)
 allow container_runtime_domain container_runtime_tmpfs_t:chr_file mounton;
 
+# Rootless crun bind mounts this directory over masked OCI paths.
+gen_require(`
+	type user_tmp_t;
+')
+type_transition container_runtime_t user_tmp_t:dir container_runtime_tmpfs_t ".empty-directory";
+
 manage_dirs_pattern(container_runtime_domain, container_ro_file_t, container_ro_file_t)
 manage_chr_files_pattern(container_runtime_domain, container_ro_file_t, container_ro_file_t)
 manage_blk_files_pattern(container_runtime_domain, container_ro_file_t, container_ro_file_t)
