@@ -163,6 +163,7 @@ HOME_DIR/\.local/share/containers/storage/volumes/[^/]*/.*	gen_context(system_u:
 /var/log/pods(/.*)?								gen_context(system_u:object_r:container_log_t,s0)
 
 /run/containers(/.*)?		gen_context(system_u:object_r:container_var_run_t,s0)
+/run/user/[0-9]+/crun/\.empty-directory	-d	gen_context(system_u:object_r:container_runtime_tmpfs_t,s0)
 /run/crio(/.*)?		gen_context(system_u:object_r:container_var_run_t,s0)
 /run/docker(/.*)?		gen_context(system_u:object_r:container_var_run_t,s0)
 /run/containerd(/.*)?	gen_context(system_u:object_r:container_var_run_t,s0)
