@@ -759,7 +759,7 @@ optional_policy(`
 		type hsa_device_t;
 	}
 
-	allow container_domain hsa_device_t:chr_file rw_chr_file_perms;
+	allow container_domain hsa_device_t:chr_file { rw_chr_file_perms map };
 ')
 
 optional_policy(`
